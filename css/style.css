@@ -1,0 +1,265 @@
+/* =========================================================
+   Trailhead SPA — design tokens (consistent with Weeks 1–4)
+   ========================================================= */
+:root {
+  --forest: #2B4436;
+  --sand:   #F0E6D2;
+  --paper:  #F7F1E3;
+  --rust-text: #9C481F;
+  --slate-text: #4F6569;
+  --ink:    #211F1B;
+  --line:   #D9CDB0;
+
+  --font-display: "Bitter", Georgia, serif;
+  --font-body:    "Karla", -apple-system, Segoe UI, sans-serif;
+  --font-mono:    "IBM Plex Mono", "Courier New", monospace;
+
+  --wrap: 900px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+  color: var(--forest);
+}
+
+p { margin: 0 0 1em; }
+
+code {
+  font-family: var(--font-mono);
+  background: var(--paper);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--rust-text);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   App shell
+   ========================================================= */
+.site-header {
+  background: var(--sand);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+}
+
+.header-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--forest);
+  text-decoration: none;
+}
+
+.main-nav { display: flex; gap: 22px; flex-wrap: wrap; }
+
+.main-nav a {
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 3px;
+  border-bottom: 2px solid transparent;
+}
+
+.main-nav a.is-active-link {
+  color: var(--rust-text);
+  border-bottom-color: var(--rust-text);
+}
+
+main#app {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 48px 20px 80px;
+  min-height: 60vh;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #6b6459;
+}
+
+/* =========================================================
+   View transition
+   ========================================================= */
+main#app {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+main#app.view-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+main#app.view-entering {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* =========================================================
+   View content
+   ========================================================= */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate-text);
+}
+
+.view-hero h1 { font-size: clamp(1.8rem, 4.5vw, 2.6rem); max-width: 14ch; }
+.view-lede { max-width: 56ch; color: #4a4640; }
+.hero-actions { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 3px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn-primary { background: var(--rust-text); color: var(--paper); }
+.btn-ghost { border-color: var(--forest); color: var(--forest); }
+
+.view-section h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
+
+.view-back { margin-bottom: 18px; }
+.view-back a { text-decoration: none; font-size: 0.9rem; color: var(--slate-text); }
+
+/* Gear grid */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -10px;
+  margin-top: 20px;
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px;
+  margin: 10px;
+  flex: 1 1 calc(50% - 20px);
+  min-width: 220px;
+}
+
+.card img { margin: 0 auto 10px; }
+
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  color: var(--slate-text);
+}
+
+.card-desc { font-size: 0.9rem; color: #5c554c; }
+.card-price { font-family: var(--font-mono); font-weight: 600; color: var(--forest); margin: 0; }
+
+/* Trail list */
+.trail-list { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+
+.trail-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+
+.trail-row:hover { border-color: var(--forest); }
+
+.trail-diff {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--paper);
+  flex-shrink: 0;
+}
+
+.diff-easy { background: var(--slate-text); }
+.diff-moderate { background: var(--rust-text); }
+.diff-hard { background: var(--forest); }
+
+.trail-info { flex: 1 1 200px; display: flex; flex-direction: column; }
+.trail-info span { font-size: 0.88rem; color: #5c554c; }
+
+.trail-stat { font-family: var(--font-mono); font-size: 0.85rem; color: var(--forest); }
+
+.trail-meta { font-family: var(--font-mono); font-size: 0.85rem; color: var(--slate-text); margin-bottom: 16px; }
+
+/* Loading skeleton for the async trail-detail fetch simulation */
+.skeleton {
+  height: 140px;
+  border-radius: 6px;
+  background: linear-gradient(100deg, var(--paper) 30%, #efe3cd 50%, var(--paper) 70%);
+  background-size: 200% 100%;
+  animation: shimmer 1.1s ease-in-out infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--slate-text);
+  font-size: 0.9rem;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.view-notfound { text-align: center; padding: 40px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  main#app, .view-leaving, .view-entering { transition: none !important; }
+  .skeleton { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .card { flex: 1 1 100%; }
+}
