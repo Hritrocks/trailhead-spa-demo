@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trailhead — SPA Demo</title>
+<meta name="description" content="A small single-page-application simulation: client-side routing, dynamic content, and state management with plain JavaScript.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Karla:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  // Restore a deep-link path redirected here by 404.html (see that
+  // file for why this exists), before the router resolves the route.
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var redirect = params.get("redirect");
+    if (redirect) {
+      window.history.replaceState({}, "", redirect);
+    }
+  })();
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" data-link class="logo">Trailhead</a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="/" data-link data-nav-link>Home</a>
+      <a href="/gear" data-link data-nav-link>Gear</a>
+      <a href="/trails" data-link data-nav-link>Trails</a>
+      <a href="/about" data-link data-nav-link>About</a>
+    </nav>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+  <!-- Route views are rendered here by js/app.js. This is the SPA's single container. -->
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Trailhead Supply Co. &middot; Single-page application simulation.</p>
+</footer>
+
+<script src="js/router.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
